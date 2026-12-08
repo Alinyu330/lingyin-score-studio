@@ -123,6 +123,15 @@ android\gradlew.bat assembleRelease
 - 国内网络构建可参考 `android/init-aliyun.gradle` 与 `npm run build:web` 的镜像设置。
 - `.github/workflows/release.yml` 会在推送 `v*` 标签时构建 Windows / macOS（Apple Silicon）/ Linux 桌面安装包并附加到 Release；macOS 为未签名构建。
 
+## 发布新版本
+
+1. 更新版本号：`package.json`、`js/config.js`、`version.json`、`sw.js` 的缓存名、Android 的 `versionName` 与 `versionCode`。
+2. 构建桌面端（`npm run dist`，或推送 tag 由 GitHub Actions 构建 Windows / macOS ARM / Linux）与 Android（`npm run android:sync` + Gradle `assembleRelease`，必须使用同一签名证书）。
+3. 提交代码并推送 `vX.Y.Z` 标签；Actions 会把桌面安装包附加到对应 Release。
+4. 创建/编辑 Release，上传 Android APK（稳定名 `Lingyin-Score-Studio-Android.apk`，供 Cloudflare 更新地址使用）及 `latest.yml` 等桌面更新文件。
+5. 更新 `version.json` 的 Android 版本、安装包大小和下载地址，重新构建 `docs` 并推送；Cloudflare Worker 会自动代理新页面。
+6. 在下方「历史版本」表追加新版本与对应安装包链接。
+
 ## 已知限制
 
 - 仅针对**单旋律**（同一时刻一个音）；钢琴和弦、合奏请先分轨或单独录制旋律。
