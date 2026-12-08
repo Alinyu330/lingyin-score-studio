@@ -30,6 +30,11 @@
 
 网页端由 Cloudflare Worker 代理 GitHub Pages 静态站点，提供全球加速与统一的下载入口。支持上传音频、示例、五线谱/简谱、乐谱库（浏览器存储）和导出；录音功能需要 https 或 localhost。
 
+- 代理源码：`deploy/worker.js`；部署配置：`deploy/wrangler.toml`
+- 当前自定义域名：`lingyin.formatforge.asia`（在 Cloudflare 控制台将 Worker 绑定到该域名）
+- 安卓下载入口：`https://lingyin.formatforge.asia/downloads/Lingyin-Score-Studio-Android.apk`，由 Worker 代理到 GitHub 最新 Release
+- 部署：`cd deploy && npx wrangler deploy`（需要 Cloudflare 登录或 API Token）
+
 ## 功能
 
 - **音频输入**：上传/拖拽 MP3、WAV、M4A、OGG，麦克风录制，内置《小星星》示例。
