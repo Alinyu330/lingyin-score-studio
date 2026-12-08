@@ -1,0 +1,47 @@
+{
+  "name": "聆音谱坊 · Lingyin Score Studio",
+  "short_name": "聆音谱坊",
+  "description": "把音频自动识别成五线谱与简谱，支持 12 个调自由转换，适合钢琴、小提琴、管乐等乐器演奏。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3ebdc",
+  "theme_color": "#1f3b33",
+  "categories": ["music", "productivity", "education"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "我的乐谱",
+      "short_name": "乐谱库",
+      "url": "./index.html?open=library",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "载入示例",
+      "short_name": "示例",
+      "url": "./index.html?demo=1",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: microphone=(self)
+
+/index.html
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache
+
+/version.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache
+
+/js/*
+  Cache-Control: public, max-age=600, must-revalidate
+
+/css/*
+  Cache-Control: public, max-age=600, must-revalidate
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聆音谱坊 · 音频转五线谱 / 简谱</title>
+<meta name="theme-color" content="#1f3b33">
+<meta name="description" content="把音频自动识别成五线谱与简谱，支持 12 个调自由转换，适合钢琴、小提琴、管乐等乐器演奏。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lingyin-score-studio.2789640289.workers.dev; media-src 'self' blob:; worker-src 'self' blob:; base-uri 'self'; object-src 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="聆音谱坊">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324413a'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23e7c084'%3E%F0%9D%84%9E%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page-glow" aria-hidden="true"></div>
+<div class="floating-notes" aria-hidden="true">
+  <span class="note n1">♪</span>
+  <span class="note n2">♫</span>
+  <span class="note n3">♩</span>
+  <span class="note n4">♬</span>
+  <span class="note n5">♪</span>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">𝄞</div>
+      <div class="brand-text">
+        <h1>聆音谱坊</h1>
+        <p>把一段声音，写成可以演奏的谱子</p>
+      </div>
+    </div>
+    <div class="header-chips" aria-label="软件特色">
+      <span class="meta-chip">五线谱 · 简谱</span>
+      <span class="meta-chip">12 个调自由转写</span>
+      <span class="meta-chip">钢琴 · 小提琴 · 管乐</span>
+    </div>
+    <div class="header-actions">
+      <button id="installAppBtn" class="header-btn" hidden>安装应用</button>
+      <button id="libraryBtn" class="header-btn" title="打开我的乐谱">
+        <span>♬ 我的乐谱</span><span class="header-count" id="libraryCount">0</span>
+      </button>
+      <button id="versionBtn" class="version-chip" title="检查更新">
+        <span id="versionLabel">v1.1.0</span>
+      </button>
+    </div>
+  </div>
+  <div class="staff-ribbon" aria-hidden="true">
+    <svg viewBox="0 0 1200 46" preserveAspectRatio="none">
+      <g stroke="rgba(231,192,132,.38)" stroke-width="1">
+        <line x1="0" y1="8" x2="1200" y2="8"/><line x1="0" y1="16" x2="1200" y2="16"/>
+        <line x1="0" y1="24" x2="1200" y2="24"/><line x1="0" y1="32" x2="1200" y2="32"/>
+        <line x1="0" y1="40" x2="1200" y2="40"/>
+      </g>
+      <g fill="rgba(231,192,132,.55)" font-family="Segoe UI Symbol, serif" font-size="18">
+        <text x="70" y="30">♪</text><text x="330" y="22">♫</text><text x="610" y="31">♩</text>
+        <text x="880" y="20">♬</text><text x="1110" y="30">♪</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="control-panel">
+    <section class="panel-block">
+      <h2><span class="block-icon">♪</span>音频来源</h2>
+      <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="选择音频文件">
+        <div class="drop-clef" aria-hidden="true">𝄞</div>
+        <p class="drop-title">拖入音频，或点击选择</p>
+        <p class="drop-sub">MP3 / WAV / M4A / OGG · 单旋律效果最佳</p>
+        <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" hidden>
+      </div>
+      <div class="audio-file" id="audioFileInfo" hidden>
+        <span class="file-icon">♬</span>
+        <div class="file-meta">
+          <strong id="fileName"></strong>
+          <small id="fileInfo"></small>
+        </div>
+        <button id="clearFile" class="icon-btn" title="移除音频" aria-label="移除音频">✕</button>
+      </div>
+      <div class="row-2">
+        <button id="recordBtn" class="btn ghost"><span class="rec-dot" id="recDot"></span><span id="recordLabel">麦克风录制</span></button>
+        <button id="demoBtn" class="btn ghost">载入示例 ♫</button>
+      </div>
+      <p class="hint" id="micHint">麦克风需要安全环境：双击文件夹内「启动.bat」，再通过本地地址打开。</p>
+    </section>
+
+    <section class="panel-block">
+      <h2><span class="block-icon">♩</span>识别参数</h2>
+      <label class="field">
+        <span class="field-label">灵敏度 <b id="sensVal">中</b></span>
+        <input type="range" id="sensitivity" min="0" max="100" value="55">
+      </label>
+      <label class="field">
+        <span class="field-label">最短音符 <b id="minDurVal">70 ms</b></span>
+        <input type="range" id="minDur" min="40" max="220" step="10" value="70">
+      </label>
+      <label class="field">
+        <span class="field-label">速度 BPM <b id="bpmVal">100</b></span>
+        <input type="range" id="bpm" min="50" max="200" step="1" value="100">
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">节奏量化</span>
+          <select id="quant">
+            <option value="0.25">1/16 音符</option>
+            <option value="0.5" selected>1/8 音符</option>
+            <option value="1">1/4 音符</option>
+            <option value="0">关闭量化</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">音域</span>
+          <select id="range">
+            <option value="wide" selected>宽音域 C2–C7</option>
+            <option value="vocal">人声 E3–C6</option>
+            <option value="violin">小提琴 G3–E7</option>
+            <option value="piano">钢琴 C3–C6</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel-block">
+      <h2><span class="block-icon">♯</span>调性与谱面</h2>
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">原调</span>
+          <select id="sourceKey">
+            <option value="auto" selected>自动识别</option>
+            <option value="C">C 大调</option>
+            <option value="G">G 大调</option>
+            <option value="D">D 大调</option>
+            <option value="A">A 大调</option>
+            <option value="E">E 大调</option>
+            <option value="B">B 大调</option>
+            <option value="F#">F♯ 大调</option>
+            <option value="Db">D♭ 大调</option>
+            <option value="Ab">A♭ 大调</option>
+            <option value="Eb">E♭ 大调</option>
+            <option value="Bb">B♭ 大调</option>
+            <option value="F">F 大调</option>
+            <option value="Gb">G♭ 大调</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">目标调</span>
+          <select id="targetKey">
+            <option value="C" selected>C 大调</option>
+            <option value="G">G 大调</option>
+            <option value="D">D 大调</option>
+            <option value="A">A 大调</option>
+            <option value="E">E 大调</option>
+            <option value="B">B 大调</option>
+            <option value="F#">F♯ 大调</option>
+            <option value="Db">D♭ 大调</option>
+            <option value="Ab">A♭ 大调</option>
+            <option value="Eb">E♭ 大调</option>
+            <option value="Bb">B♭ 大调</option>
+            <option value="F">F 大调</option>
+            <option value="Gb">G♭ 大调</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span class="field-label">乐器 / 记谱移调</span>
+        <select id="instrument">
+          <option value="0" selected>钢琴 · 小提琴 · 长笛（C 调乐器）</option>
+          <option value="2">B♭ 单簧管 / 小号（记谱 +2）</option>
+          <option value="9">E♭ 中音萨克斯（记谱 +9）</option>
+          <option value="7">F 圆号（记谱 +7）</option>
+          <option value="-12">低音提琴 / 贝斯（记谱 -12）</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">拍号</span>
+        <select id="timeSig">
+          <option value="4/4" selected>4/4 拍</option>
+          <option value="3/4">3/4 拍</option>
+          <option value="2/4">2/4 拍</option>
+        </select>
+      </label>
+      <div class="transpose-readout" id="transposeReadout">上传音频后显示调性转换信息</div>
+    </section>
+
+    <button id="analyzeBtn" class="btn primary big" disabled>
+      <span>开始识别</span><span class="btn-note">♬</span>
+    </button>
+    <div class="progress-wrap" id="progressWrap" hidden>
+      <div class="progress-bar"><i id="progressBar"></i></div>
+      <p id="progressText">正在分析音频…</p>
+    </div>
+    <p class="hint foot-hint">识别为单旋律（同一时刻一个音）。钢琴和弦、合奏建议分轨后逐条识别。</p>
+  </aside>
+
+  <section class="stage">
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-icon">♩</span>
+        <div><b id="statNotes">—</b><small>识别音符</small></div>
+      </div>
+      <div class="stat">
+        <span class="stat-icon">◷</span>
+        <div><b id="statDuration">—</b><small>音频时长</small></div>
+      </div>
+      <div class="stat">
+        <span class="stat-icon">𝄞</span>
+        <div><b id="statRange">—</b><small>旋律音域</small></div>
+      </div>
+      <div class="stat">
+        <span class="stat-icon">♯</span>
+        <div><b id="statKey">—</b><small>识别原调</small></div>
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="visual-head">
+        <h3>波形与旋律轮廓</h3>
+        <span id="visualHint">上传音频或载入示例后显示</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="waveCanvas" width="1200" height="220"></canvas>
+        <div class="canvas-empty" id="canvasEmpty">
+          <span class="empty-clef">𝄞</span>
+          <p>声音会在这里留下形状</p>
+        </div>
+      </div>
+      <div class="play-bar">
+        <button id="playBtn" class="btn ghost small" disabled><span id="playIcon">▶</span> 试听旋律</button>
+        <div class="play-progress"><i id="playProgress"></i></div>
+        <span id="playTime">0:00 / 0:00</span>
+      </div>
+    </div>
+
+    <div class="score-card" id="scoreCard">
+      <div class="score-toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-view="staff" role="tab" aria-selected="true">五线谱</button>
+          <button class="tab" data-view="jianpu" role="tab" aria-selected="false">简谱</button>
+          <button class="tab" data-view="table" role="tab" aria-selected="false">音符表</button>
+        </div>
+        <div class="toolbar-actions">
+          <button id="saveScoreBtn" class="btn ghost small" disabled>保存乐谱</button>
+          <button id="exportSvg" class="btn ghost small" disabled>下载 SVG</button>
+          <button id="exportPng" class="btn ghost small" disabled>导出 PNG</button>
+          <button id="printBtn" class="btn ghost small" disabled>打印 / PDF</button>
+        </div>
+      </div>
+      <div class="score-meta" id="scoreMeta">尚未生成乐谱</div>
+      <div class="score-scroll">
+        <div id="staffView" class="score-view">
+          <div class="empty-state">
+            <div class="empty-staff" aria-hidden="true">
+              <span>𝄞</span>
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <h4>等待一段旋律</h4>
+            <p>选择音频、录一段音，或先载入《小星星》示例，<br>聆音谱坊会把音高、节奏整理成五线谱与简谱。</p>
+          </div>
+        </div>
+        <div id="jianpuView" class="score-view" hidden></div>
+        <div id="tableView" class="score-view" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>聆音谱坊 · Lingyin Score Studio</span>
+  <span>单旋律音频识别 · 五线谱 / 简谱 · 12 调转写</span>
+  <span id="footerVersion">v1.1.0</span>
+</footer>
+
+<div class="drawer-backdrop" id="libraryBackdrop" hidden></div>
+<aside class="library-drawer" id="libraryDrawer" hidden aria-label="我的乐谱">
+  <div class="drawer-head">
+    <div>
+      <h3>我的乐谱</h3>
+      <p id="libraryPath">正在读取乐谱库…</p>
+    </div>
+    <button id="closeLibrary" class="icon-btn" aria-label="关闭乐谱库">✕</button>
+  </div>
+  <div class="drawer-actions">
+    <button id="saveScoreBtn2" class="btn primary small" disabled>保存当前乐谱</button>
+    <button id="openScoresFolder" class="btn ghost small" hidden>打开乐谱文件夹</button>
+    <button id="refreshLibrary" class="btn ghost small">刷新</button>
+  </div>
+  <div class="library-list" id="libraryList"></div>
+  <div class="drawer-foot">
+    <p>桌面版乐谱保存在「文档 / 聆音谱坊 / 乐谱」，每份乐谱包含可再次打开的 JSON 和五线谱、简谱 SVG。软件更新不会删除这个文件夹。</p>
+    <button id="exportLibrary" class="link-btn" hidden>导出浏览器备份</button>
+  </div>
+</aside>
+
+<div class="modal-backdrop" id="updateBackdrop" hidden>
+  <div class="modal update-modal" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+    <div class="update-head">
+      <div class="update-badge" aria-hidden="true">♬</div>
+      <div class="update-heading">
+        <h3 id="updateTitle">发现新版本</h3>
+        <p id="updateSub">正在准备更新信息…</p>
+      </div>
+      <button id="updateClose" class="icon-btn" aria-label="关闭更新窗口">✕</button>
+    </div>
+    <div class="update-version-line">
+      <b id="updateVersion">v1.1.0</b>
+      <span id="updateChannel">正式版</span>
+    </div>
+    <div class="update-notes" id="updateNotes"></div>
+    <div class="update-progress" id="updateProgressWrap" hidden>
+      <div class="update-bar"><i id="updateBar"></i></div>
+      <span id="updateProgressText">正在下载安装包…</span>
+    </div>
+    <div class="update-actions">
+      <button id="updateLater" class="btn ghost">稍后</button>
+      <button id="updateNow" class="btn primary">立即更新</button>
+    </div>
+    <p class="update-foot" id="updateFoot">更新会保留你已有的乐谱和设置。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/library.js"></script>
+<script src="js/theory.js"></script>
+<script src="js/pitch.js"></script>
+<script src="js/notation.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

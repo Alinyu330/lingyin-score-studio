@@ -1,0 +1,125 @@
+{
+  "name": "lingyin-score-studio",
+  "version": "1.1.0",
+  "description": "聆音谱坊 · 音频转五线谱 / 简谱，支持桌面端、网页端与安卓端",
+  "main": "desktop/main.js",
+  "author": "Alinyu330",
+  "homepage": "https://lingyin-score-studio.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alinyu330/lingyin-score-studio.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build:web": "node scripts/build-web.js",
+    "android:sync": "npm run build:web && cap sync android",
+    "android:open": "cap open android",
+    "dist": "npm run build:web && electron-builder --win nsis portable zip --publish never",
+    "dist:dir": "npm run build:web && electron-builder --dir"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11",
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "7.6.11",
+    "electron": "33.4.11",
+    "electron-builder": "26.18.0",
+    "playwright-core": "^1.65.2"
+  },
+  "build": {
+    "appId": "com.lingyin.scorestudio",
+    "productName": "Lingyin Score Studio",
+    "asar": true,
+    "artifactName": "Lingyin-Score-Studio-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release/desktop",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "css/**/*",
+      "js/**/*",
+      "icons/**/*",
+      "desktop/**/*",
+      "manifest.webmanifest",
+      "sw.js",
+      "version.json",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "guid": "8f3c1e7a-5b2d-4c9e-a1f6-3d7b9c2e4a10",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "聆音谱坊",
+      "uninstallDisplayName": "聆音谱坊",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "artifactName": "Lingyin-Score-Studio-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Lingyin-Score-Studio-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "Lingyin-Score-Studio-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "AudioVideo",
+      "icon": "build/icon.png",
+      "maintainer": "Alinyu330 <2789640289@qq.com>",
+      "artifactName": "Lingyin-Score-Studio-${version}-${arch}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Alinyu330",
+        "repo": "lingyin-score-studio",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "capacitor": {
+    "appId": "com.lingyin.scorestudio",
+    "appName": "聆音谱坊",
+    "webDir": "dist-web"
+  }
+}
