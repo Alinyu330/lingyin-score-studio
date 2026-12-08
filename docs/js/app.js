@@ -710,6 +710,21 @@
       toast('当前环境无法使用麦克风，请用「启动.bat」通过 localhost 打开');
       return;
     }
+    if (state.isNative) {
+      var native = nativePlugin();
+      if (native && native.requestMicPermission) {
+        try {
+          var perm = await native.requestMicPermission();
+          if (!perm || perm.granted !== true) {
+            toast('需要麦克风权限才能录音，请在系统设置中允许');
+            return;
+          }
+        } catch (err) {
+          toast('无法获取麦克风权限');
+          return;
+        }
+      }
+    }
     try {
       var ctx = ensureCtx();
       var stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
