@@ -15,11 +15,14 @@
 | Windows 10/11 x64 | [安装版 v1.1.0](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Setup-1.1.0.exe) | 推荐，支持软件内自动更新 |
 | Windows 10/11 x64 | [便携版 v1.1.0](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Portable-1.1.0.exe) | 免安装，直接运行 |
 | Windows 10/11 x64 | [ZIP v1.1.0](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-win-x64.zip) | 解压后运行目录内 exe |
+| Linux x64 | [AppImage v1.1.0](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-x86_64.AppImage) · [deb v1.1.0](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-amd64.deb) | 未签名构建 |
+| macOS 12+（Apple Silicon） | [DMG v1.1.0](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-arm64.dmg) · [ZIP v1.1.0](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-arm64.zip) | 未签名，首次打开需右键「打开」 |
 | Android 7.0+ | [APK v1.1.0](https://lingyin.formatforge.asia/downloads/Lingyin-Score-Studio-Android.apk) | 需要在系统中允许安装未知应用 |
 | iPhone / iPad | [网页版](https://lingyin.formatforge.asia) | Safari「添加到主屏幕」即可像 App 一样使用 |
 | 桌面浏览器 / PWA | [网页版](https://lingyin.formatforge.asia) | Chrome/Edge 可点「安装应用」 |
 
 > 安装包目前未购买商业代码签名证书，Windows SmartScreen 或 macOS Gatekeeper 可能提示未知发布者；请只从本仓库 Releases 或上表的 Cloudflare 地址下载。
+> 当前提供 Windows / macOS（Apple Silicon）/ Linux / Android / 网页端；macOS 与 Linux 为未签名构建，Intel Mac 可自行从源码构建或等待后续 x64 包。
 
 ## 网页端
 
@@ -82,9 +85,9 @@
 
 ## 历史版本
 
-| 版本 | Windows | Android | 更新说明 |
-| --- | --- | --- | --- |
-| v1.1.0 | [安装版](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Setup-1.1.0.exe) · [便携版](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Portable-1.1.0.exe) · [ZIP](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-win-x64.zip) | [APK](https://lingyin.formatforge.asia/downloads/Lingyin-Score-Studio-Android.apk) | 首个版本 |
+| 版本 | Windows | Linux | macOS（ARM） | Android | 更新说明 |
+| --- | --- | --- | --- | --- | --- |
+| v1.1.0 | [安装版](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Setup-1.1.0.exe) · [便携版](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Portable-1.1.0.exe) · [ZIP](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-win-x64.zip) | [AppImage](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-x86_64.AppImage) · [deb](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-amd64.deb) | [DMG](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-arm64.dmg) · [ZIP](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-arm64.zip) | [APK](https://lingyin.formatforge.asia/downloads/Lingyin-Score-Studio-Android.apk) | 首个版本 |
 
 后续版本发布时，会在 GitHub Releases 创建对应 tag，并在上表追加该版本的安装包链接。
 
@@ -118,7 +121,7 @@ android\gradlew.bat assembleRelease
 
 - Android 发布签名配置位于 `.secrets/keystore.properties` 与 `.secrets/lingyin-release.jks`，**不提交到仓库**。请妥善备份：后续版本必须使用同一证书覆盖安装，否则无法升级。
 - 国内网络构建可参考 `android/init-aliyun.gradle` 与 `npm run build:web` 的镜像设置。
-- `.github/workflows/release.yml` 会在推送 `v*` 标签时尝试构建 Windows / macOS / Linux 桌面安装包并附加到 Release（macOS/Linux 为未签名构建）。
+- `.github/workflows/release.yml` 会在推送 `v*` 标签时构建 Windows / macOS（Apple Silicon）/ Linux 桌面安装包并附加到 Release；macOS 为未签名构建。
 
 ## 已知限制
 
