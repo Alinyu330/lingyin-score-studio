@@ -2,7 +2,7 @@
 
 > 把一段声音，写成可以演奏的谱子。
 
-[网页版](https://lingyin-score-studio.2789640289.workers.dev) · [下载最新版](https://github.com/Alinyu330/lingyin-score-studio/releases/latest) · [历史版本](#历史版本)
+[网页版](https://lingyin.formatforge.asia) · [下载最新版](https://github.com/Alinyu330/lingyin-score-studio/releases/latest) · [历史版本](#历史版本)
 
 ![聆音谱坊界面](docs/screenshot.png)
 
@@ -15,15 +15,15 @@
 | Windows 10/11 x64 | [安装版 v1.1.0](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Setup-1.1.0.exe) | 推荐，支持软件内自动更新 |
 | Windows 10/11 x64 | [便携版 v1.1.0](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Portable-1.1.0.exe) | 免安装，直接运行 |
 | Windows 10/11 x64 | [ZIP v1.1.0](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-win-x64.zip) | 解压后运行目录内 exe |
-| Android 7.0+ | [APK v1.1.0](https://lingyin-score-studio.2789640289.workers.dev/downloads/Lingyin-Score-Studio-Android.apk) | 需要在系统中允许安装未知应用 |
-| iPhone / iPad | [网页版](https://lingyin-score-studio.2789640289.workers.dev) | Safari「添加到主屏幕」即可像 App 一样使用 |
-| 桌面浏览器 / PWA | [网页版](https://lingyin-score-studio.2789640289.workers.dev) | Chrome/Edge 可点「安装应用」 |
+| Android 7.0+ | [APK v1.1.0](https://lingyin.formatforge.asia/downloads/Lingyin-Score-Studio-Android.apk) | 需要在系统中允许安装未知应用 |
+| iPhone / iPad | [网页版](https://lingyin.formatforge.asia) | Safari「添加到主屏幕」即可像 App 一样使用 |
+| 桌面浏览器 / PWA | [网页版](https://lingyin.formatforge.asia) | Chrome/Edge 可点「安装应用」 |
 
 > 安装包目前未购买商业代码签名证书，Windows SmartScreen 或 macOS Gatekeeper 可能提示未知发布者；请只从本仓库 Releases 或上表的 Cloudflare 地址下载。
 
 ## 网页端
 
-**https://lingyin-score-studio.2789640289.workers.dev**
+**https://lingyin.formatforge.asia**
 
 网页端由 Cloudflare Worker 代理 GitHub Pages 静态站点，提供全球加速与统一的下载入口。支持上传音频、示例、五线谱/简谱、乐谱库（浏览器存储）和导出；录音功能需要 https 或 localhost。
 
@@ -84,7 +84,7 @@
 
 | 版本 | Windows | Android | 更新说明 |
 | --- | --- | --- | --- |
-| v1.1.0 | [安装版](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Setup-1.1.0.exe) · [便携版](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Portable-1.1.0.exe) · [ZIP](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-win-x64.zip) | [APK](https://lingyin-score-studio.2789640289.workers.dev/downloads/Lingyin-Score-Studio-Android.apk) | 首个版本 |
+| v1.1.0 | [安装版](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Setup-1.1.0.exe) · [便携版](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-Portable-1.1.0.exe) · [ZIP](https://github.com/Alinyu330/lingyin-score-studio/releases/download/v1.1.0/Lingyin-Score-Studio-1.1.0-win-x64.zip) | [APK](https://lingyin.formatforge.asia/downloads/Lingyin-Score-Studio-Android.apk) | 首个版本 |
 
 后续版本发布时，会在 GitHub Releases 创建对应 tag，并在上表追加该版本的安装包链接。
 
@@ -136,6 +136,7 @@ android\gradlew.bat assembleRelease
 ## 相关链接
 
 - 仓库：https://github.com/Alinyu330/lingyin-score-studio
-- 网页版：https://lingyin-score-studio.2789640289.workers.dev
+- 网页版：https://lingyin.formatforge.asia
 - 最新版本：https://github.com/Alinyu330/lingyin-score-studio/releases/latest
 - 问题反馈：https://github.com/Alinyu330/lingyin-score-studio/issues
+

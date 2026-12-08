@@ -4,13 +4,13 @@
   "notes": "聆音谱坊 1.1.0：新增桌面客户端、安卓客户端、乐谱库、自动更新与移动端适配。",
   "downloads": {
     "windows": "https://github.com/Alinyu330/lingyin-score-studio/releases/latest",
-    "android": "https://lingyin-score-studio.2789640289.workers.dev/downloads/Lingyin-Score-Studio-Android.apk"
+    "android": "https://lingyin.formatforge.asia/downloads/Lingyin-Score-Studio-Android.apk"
   },
   "android": {
     "version": "1.1.0",
     "versionCode": 1100,
-    "apkUrl": "https://lingyin-score-studio.2789640289.workers.dev/downloads/Lingyin-Score-Studio-Android.apk",
+    "apkUrl": "https://lingyin.formatforge.asia/downloads/Lingyin-Score-Studio-Android.apk",
     "notes": "新增安卓客户端、乐谱库、自动更新检查与全分辨率适配。",
-    "size": 4574497
+    "size": 4574476
   }
 }

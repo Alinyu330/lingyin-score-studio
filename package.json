@@ -4,7 +4,7 @@
   "description": "聆音谱坊 · 音频转五线谱 / 简谱，支持桌面端、网页端与安卓端",
   "main": "desktop/main.js",
   "author": "Alinyu330",
-  "homepage": "https://lingyin-score-studio.pages.dev",
+  "homepage": "https://lingyin.formatforge.asia",
   "repository": {
     "type": "git",
     "url": "https://github.com/Alinyu330/lingyin-score-studio.git"
@@ -123,3 +123,4 @@
     "webDir": "dist-web"
   }
 }
+
